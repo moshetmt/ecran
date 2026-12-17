@@ -39,7 +39,7 @@ const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+Stri
 const AND=/Android/i.test(navigator.userAgent);
 function maj(){const q=new URLSearchParams(location.search).get('t'),n=q?new Date(q):new Date(),j=D[iso(n)];if(!j)return;
  const hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),soir=hm>=j.coucher,dem=new Date(n);dem.setDate(dem.getDate()+1);const jd=D[iso(dem)]||j;
- const shab=(n.getDay()==5&&hm>=j.all)||(n.getDay()==6&&hm<j.sor);   // écran Shabbat de l'allumage à la sortie, mire d'essai le reste du temps
+ const shab=!AND&&((n.getDay()==5&&hm>=j.all)||(n.getDay()==6&&hm<j.sor));   // écran Shabbat de l'allumage à la sortie, mire d'essai le reste du temps
  const semaine=cle&&HOTE&&joignable;   // hors Shabbat : écran de semaine servi par le fixe (médias jamais sur GitHub), sinon le Shiviti reste affiché
  if(semaine){if(sem.style.display!='block'){charge=false;sem.onload=()=>{charge=true;maj();};sem.src=HOTE+'/'+cle+'/index.html'+(lieu?'?lieu='+lieu:'');sem.style.display='block';}}else if(sem.style.display=='block'){sem.style.display='none';sem.src='about:blank';charge=false;}
  c.style.visibility=(!shab&&cle&&(joignable===null||AND))?'hidden':'visible';   // au lancement, écran noir tant que le fixe n'a pas répondu : le Shiviti apparaissait une seconde avant la boucle (Moshé, 30/11)
